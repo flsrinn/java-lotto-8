@@ -6,9 +6,12 @@ import lotto.view.InputView;
 public class Application {
     public static void main(String[] args) {
         InputView inputView = new InputView();
-        String purchaseAmount = inputView.readPurchaseAmount();
+        Money money = null;
 
-        int amount = Integer.parseInt(purchaseAmount);
-        Money money = new Money(amount);
+        while (money == null) {
+            String purchaseAmount = inputView.readPurchaseAmount();
+            int amount = Integer.parseInt(purchaseAmount);
+            money = new Money(amount);
+        }
     }
 }
