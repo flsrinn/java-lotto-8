@@ -1,0 +1,11 @@
+package lotto.model;
+
+public class Money {
+
+    private int amount;
+
+    public Money(int amount) {
+        this.amount = amount;
+    }
+
+}
