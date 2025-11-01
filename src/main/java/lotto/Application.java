@@ -10,7 +10,6 @@ import java.util.List;
 public class Application {
     public static void main(String[] args) {
         InputView inputView = new InputView();
-        MoneyParser moneyParser = new MoneyParser();
         Money money = null;
 
         while (money == null) {
