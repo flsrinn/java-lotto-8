@@ -14,5 +14,7 @@ public class Application {
             String purchaseAmount = inputView.readPurchaseAmount();
             money = MoneyParser.parse(purchaseAmount);
         }
+
+        String winningNumbers = inputView.readWinningNumbers();
     }
 }
