@@ -1,11 +1,10 @@
 package lotto;
 
+import java.util.List;
 import lotto.model.Money;
 import lotto.support.MoneyParser;
 import lotto.support.WinningNumbersParser;
 import lotto.view.InputView;
-
-import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
