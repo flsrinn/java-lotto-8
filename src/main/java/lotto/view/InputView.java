@@ -8,5 +8,10 @@ public class InputView {
         return Console.readLine();
     }
 
-    // TODO: 당첨 번호, 보너스 번호 입력 받기
+    public String readWinningNumbers() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+        return Console.readLine();
+    }
+
+    // TODO: 보너스 번호 입력 받기
 }
