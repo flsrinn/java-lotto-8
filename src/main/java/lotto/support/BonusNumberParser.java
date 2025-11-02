@@ -7,6 +7,7 @@ public class BonusNumberParser {
     public static int parse(String raw, List<Integer> winningNumbers) {
         String trimmed = checkBlank(raw);
         int bonus = parseToInt(trimmed);
+        validateRange(bonus);
         return bonus;
     }
 
@@ -22,6 +23,12 @@ public class BonusNumberParser {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 정수만 입력 가능합니다.");
+        }
+    }
+
+    private static void validateRange(int bonus) {
+        if (bonus < 1 || bonus > 45) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
 }
