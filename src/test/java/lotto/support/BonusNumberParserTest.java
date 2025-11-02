@@ -37,4 +37,14 @@ class BonusNumberParserTest {
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
         assertThat(thrown.getMessage()).contains("정수만 입력 가능합니다");
     }
+
+    @Test
+    void 숫자_범위_예외_테스트() {
+        String input = "46";
+        List<Integer> winning = List.of(1, 2, 3, 4, 5, 6);
+
+        Throwable thrown = catchThrowable(() -> BonusNumberParser.parse(input, winning));
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
+        assertThat(thrown.getMessage()).contains("1부터 45 사이의 숫자여야 합니다");
+    }
 }
