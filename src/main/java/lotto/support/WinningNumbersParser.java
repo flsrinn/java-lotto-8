@@ -1,6 +1,7 @@
 package lotto.support;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 public class WinningNumbersParser {
@@ -10,6 +11,7 @@ public class WinningNumbersParser {
         validateCount(tokens);
         List<Integer> numbers = convertToIntegers(tokens);
         validateRange(numbers);
+        validateDuplicate(numbers);
         return numbers;
     }
 
@@ -57,6 +59,13 @@ public class WinningNumbersParser {
             if (number < 1 || number > 45) {
                 throw new IllegalArgumentException("[ERROR] 당첨 번호는 1부터 45 사이의 숫자여야 합니다.");
             }
+        }
+    }
+
+    private static void validateDuplicate(List<Integer> numbers) {
+        HashSet<Integer> unique = new HashSet<>(numbers);
+        if (unique.size() != numbers.size()) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호에 중복된 숫자가 있습니다.");
         }
     }
 }
