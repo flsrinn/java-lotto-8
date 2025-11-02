@@ -8,7 +8,8 @@ public class WinningNumbersParser {
         String trimmed = checkBlank(raw);
         List<String> tokens = splitByComma(trimmed);
         validateCount(tokens);
-        List<Integer> numbers = new ArrayList<>();
+        List<Integer> numbers = convertToIntegers(tokens);
+        validateRange(numbers);
         return numbers;
     }
 
@@ -34,6 +35,28 @@ public class WinningNumbersParser {
     private static void validateCount(List<String> tokens) {
         if (tokens.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개의 숫자여야 합니다.");
+        }
+    }
+
+    private static List<Integer> convertToIntegers(List<String> tokens) {
+        List<Integer> numbers = new ArrayList<>();
+        for (String token : tokens) {
+            try {
+                int number = Integer.parseInt(token);
+                numbers.add(number);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자만 입력 가능합니다.");
+            }
+        }
+
+        return numbers;
+    }
+
+    private static void validateRange(List<Integer> numbers) {
+        for (int number : numbers) {
+            if (number < 1 || number > 45) {
+                throw new IllegalArgumentException("[ERROR] 당첨 번호는 1부터 45 사이의 숫자여야 합니다.");
+            }
         }
     }
 }
