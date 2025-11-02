@@ -2,6 +2,7 @@ package lotto;
 
 import java.util.List;
 import lotto.model.Money;
+import lotto.support.BonusNumberParser;
 import lotto.support.MoneyParser;
 import lotto.support.WinningNumbersParser;
 import lotto.view.InputView;
@@ -20,6 +21,12 @@ public class Application {
         while (winningNumbers == null) {
             String rawWinningNumbers = inputView.readWinningNumbers();
             winningNumbers = WinningNumbersParser.parse(rawWinningNumbers);
+        }
+
+        Integer bonusNumber = null;
+        while (bonusNumber == null) {
+            String rawBonus = inputView.readBonusNumber();
+            bonusNumber = BonusNumberParser.parse(rawBonus, winningNumbers);
         }
     }
 }
