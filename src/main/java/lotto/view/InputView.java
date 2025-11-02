@@ -13,5 +13,8 @@ public class InputView {
         return Console.readLine();
     }
 
-    // TODO: 보너스 번호 입력 받기
+    public String readBonusNumber() {
+        System.out.println("보너스 번호를 입력해 주세요.");
+        return Console.readLine();
+    }
 }
