@@ -3,6 +3,10 @@ package lotto.support;
 import java.util.List;
 
 public class InputValidator {
+
+    public static final int LOTTO_MIN_NUMBER = 1;
+    public static final int LOTTO_MAX_NUMBER = 45;
+
     public static String checkBlank(String raw, String message) {
         if (raw == null || raw.trim().isEmpty()) {
             throw new IllegalArgumentException("[ERROR] " + message);
@@ -18,8 +22,8 @@ public class InputValidator {
         }
     }
 
-    public static void validateRange(int number, int min, int max, String message) {
-        if (number < min || number > max) {
+    public static void validateRange(int number, String message) {
+        if (number < LOTTO_MIN_NUMBER || number > LOTTO_MAX_NUMBER) {
             throw new IllegalArgumentException("[ERROR] " + message);
         }
     }

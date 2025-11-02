@@ -11,7 +11,7 @@ public class WinningNumbersParser {
 
         List<Integer> numbers = convertToIntegers(tokens);
         for (int number : numbers) {
-            InputValidator.validateRange(number, 1, 45, "당첨 번호는 1부터 45 사이의 숫자여야 합니다.");
+            InputValidator.validateRange(number, "당첨 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
         InputValidator.validateDuplicate(numbers, "당첨 번호에 중복된 숫자가 있습니다.");
 
