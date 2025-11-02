@@ -6,14 +6,34 @@ import java.util.List;
 public class WinningNumbersParser {
     public static List<Integer> parse(String raw) {
         String trimmed = checkBlank(raw);
+        List<String> tokens = splitByComma(trimmed);
+        validateCount(tokens);
         List<Integer> numbers = new ArrayList<>();
         return numbers;
     }
 
     private static String checkBlank(String raw) {
-        if(raw == null || raw.trim().isEmpty()) {
+        if (raw == null || raw.trim().isEmpty()) {
             throw new IllegalArgumentException("[ERROR] 구입 금액을 입력해 주세요.");
         }
         return raw.trim();
+    }
+
+    private static List<String> splitByComma(String input) {
+        String[] parts = input.split(",");
+        List<String> tokens = new ArrayList<>();
+
+        for (String part : parts) {
+            String trimmed = part.trim();
+            tokens.add(trimmed);
+        }
+
+        return tokens;
+    }
+
+    private static void validateCount(List<String> tokens) {
+        if (tokens.size() != 6) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개의 숫자여야 합니다.");
+        }
     }
 }
