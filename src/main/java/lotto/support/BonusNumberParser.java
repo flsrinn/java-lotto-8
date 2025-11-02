@@ -8,6 +8,7 @@ public class BonusNumberParser {
         String trimmed = checkBlank(raw);
         int bonus = parseToInt(trimmed);
         validateRange(bonus);
+        validateDuplicate(bonus, winningNumbers);
         return bonus;
     }
 
@@ -29,6 +30,12 @@ public class BonusNumberParser {
     private static void validateRange(int bonus) {
         if (bonus < 1 || bonus > 45) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다.");
+        }
+    }
+
+    private static void validateDuplicate(int bonus, List<Integer> winningNumbers) {
+        if (winningNumbers.contains(bonus)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 }
