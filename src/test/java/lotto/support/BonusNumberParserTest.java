@@ -47,4 +47,14 @@ class BonusNumberParserTest {
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
         assertThat(thrown.getMessage()).contains("1부터 45 사이의 숫자여야 합니다");
     }
+
+    @Test
+    void 중복_입력_예외_테스트() {
+        String input = "3";
+        List<Integer> winning = List.of(1, 2, 3, 4, 5, 6);
+
+        Throwable thrown = catchThrowable(() -> BonusNumberParser.parse(input, winning));
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
+        assertThat(thrown.getMessage()).contains("보너스 번호는 당첨 번호와 중복될 수 없습니다");
+    }
 }
