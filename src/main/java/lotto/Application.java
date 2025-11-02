@@ -2,20 +2,29 @@ package lotto;
 
 import java.util.List;
 import lotto.model.Money;
+import lotto.service.LottoFactory;
 import lotto.support.BonusNumberParser;
 import lotto.support.MoneyParser;
 import lotto.support.WinningNumbersParser;
 import lotto.view.InputView;
+import lotto.view.OutputView;
 
 public class Application {
     public static void main(String[] args) {
         InputView inputView = new InputView();
-        Money money = null;
+        OutputView outputView = new OutputView();
 
+        Money money = null;
         while (money == null) {
             String purchaseAmount = inputView.readPurchaseAmount();
             money = MoneyParser.parse(purchaseAmount);
         }
+
+        int count = money.ticketCount();
+        LottoFactory lottoFactory = new LottoFactory();
+        List<Lotto> lottos = lottoFactory.createLottos(count);
+
+        outputView.printPurchaseCount(count);
 
         List<Integer> winningNumbers = null;
         while (winningNumbers == null) {
