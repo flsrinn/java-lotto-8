@@ -52,5 +52,7 @@ public class Application {
 
             result.put(rank, result.getOrDefault(rank, 0) + 1);
         }
+
+        outputView.printResult(result);
     }
 }
