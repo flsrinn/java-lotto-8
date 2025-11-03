@@ -25,6 +25,7 @@ public class Application {
         List<Lotto> lottos = lottoFactory.createLottos(count);
 
         outputView.printPurchaseCount(count);
+        outputView.printLottos(lottos);
 
         List<Integer> winningNumbers = null;
         while (winningNumbers == null) {
