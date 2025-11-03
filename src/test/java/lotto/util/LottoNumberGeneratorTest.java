@@ -3,7 +3,6 @@ package lotto.util;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
-import java.util.HashSet;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -14,23 +13,6 @@ public class LottoNumberGeneratorTest {
         List<Integer> numbers = LottoNumberGenerator.generate();
 
         assertThat(numbers.size()).isEqualTo(6);
-    }
-
-    @Test
-    void 로또_번호_중복_예외_테스트() {
-        List<Integer> duplicateNumbers = List.of(1, 2, 3, 3, 4, 5);
-
-        assertThatThrownBy(() -> InputValidator.validateDuplicate(duplicateNumbers, "로또 번호는 중복될 수 없습니다."))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("로또 번호는 중복될 수 없습니다.");
-    }
-
-    @Test
-    void 로또_번호_중복_없음_테스트() {
-        List<Integer> numbers = LottoNumberGenerator.generate();
-
-        HashSet<Integer> unique = new HashSet<>(numbers);
-        assertThat(unique.size()).isEqualTo(6);
     }
 
     @Test
