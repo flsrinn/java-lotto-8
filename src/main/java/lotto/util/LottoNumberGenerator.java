@@ -8,7 +8,6 @@ import java.util.List;
 public class LottoNumberGenerator {
     public static List<Integer> generate() {
         List<Integer> numbers = new ArrayList<>(Randoms.pickUniqueNumbersInRange(1, 45, 6));
-        InputValidator.validateDuplicate(numbers, "로또 번호는 중복될 수 없습니다.");
         Collections.sort(numbers);
         return numbers;
     }
