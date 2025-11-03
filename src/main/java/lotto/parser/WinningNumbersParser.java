@@ -8,12 +8,15 @@ public class WinningNumbersParser {
     public static List<Integer> parse(String raw) {
         String trimmed = InputValidator.checkBlank(raw, "당첨 번호를 입력해 주세요.");
         List<String> tokens = splitByComma(trimmed);
-        validateCount(tokens);
 
-        List<Integer> numbers = convertToIntegers(tokens);
-        for (int number : numbers) {
+        List<Integer> numbers = new ArrayList<>();
+        for (String token : tokens) {
+            int number = InputValidator.parseToInt(token, "당첨 번호는 정수만 입력 가능합니다.");
             InputValidator.validateRange(number, "당첨 번호는 1부터 45 사이의 숫자여야 합니다.");
+            numbers.add(number);
         }
+
+        InputValidator.validateCount(numbers, "당첨 번호는 6개의 숫자여야 합니다.");
         InputValidator.validateDuplicate(numbers, "당첨 번호에 중복된 숫자가 있습니다.");
 
         return numbers;
@@ -22,29 +25,9 @@ public class WinningNumbersParser {
     private static List<String> splitByComma(String input) {
         String[] parts = input.split(",");
         List<String> tokens = new ArrayList<>();
-
         for (String part : parts) {
-            String trimmed = part.trim();
-            tokens.add(trimmed);
+            tokens.add(part.trim());
         }
-
         return tokens;
-    }
-
-    private static void validateCount(List<String> tokens) {
-        if (tokens.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개의 숫자여야 합니다.");
-        }
-    }
-
-    private static List<Integer> convertToIntegers(List<String> tokens) {
-        List<Integer> numbers = new ArrayList<>();
-
-        for (String token : tokens) {
-            int number = InputValidator.parseToInt(token, "당첨 번호는 정수만 입력 가능합니다.");
-            numbers.add(number);
-        }
-
-        return numbers;
     }
 }
