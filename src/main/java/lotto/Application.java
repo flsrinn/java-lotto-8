@@ -10,6 +10,7 @@ import lotto.parser.MoneyParser;
 import lotto.parser.WinningNumbersParser;
 import lotto.service.LottoFactory;
 import lotto.service.LottoMatcher;
+import lotto.service.ProfitCalculator;
 import lotto.service.RankResolver;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -54,5 +55,8 @@ public class Application {
         }
 
         outputView.printResult(result);
+
+        double profitRate = ProfitCalculator.calculateProfitRate(result, money.getAmount());
+        outputView.printProfitRate(profitRate);
     }
 }
