@@ -1,12 +1,16 @@
 package lotto;
 
+import java.util.HashMap;
 import java.util.List;
 import lotto.model.Lotto;
 import lotto.model.Money;
+import lotto.model.RankType;
 import lotto.parser.BonusNumberParser;
 import lotto.parser.MoneyParser;
 import lotto.parser.WinningNumbersParser;
 import lotto.service.LottoFactory;
+import lotto.service.LottoMatcher;
+import lotto.service.RankResolver;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -38,6 +42,15 @@ public class Application {
         while (bonusNumber == null) {
             String rawBonus = inputView.readBonusNumber();
             bonusNumber = BonusNumberParser.parse(rawBonus, winningNumbers);
+        }
+
+        HashMap<RankType, Integer> result = new HashMap<>();
+        for (Lotto lotto : lottos) {
+            int matchCount = LottoMatcher.countMatches(lotto, winningNumbers);
+            boolean bonusMatch = LottoMatcher.isBonusMatch(lotto, bonusNumber);
+            RankType rank = RankResolver.resolve(matchCount, bonusMatch);
+
+            result.put(rank, result.getOrDefault(rank, 0) + 1);
         }
     }
 }
