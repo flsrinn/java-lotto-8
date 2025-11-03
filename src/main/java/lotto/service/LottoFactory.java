@@ -2,8 +2,8 @@ package lotto.service;
 
 import java.util.ArrayList;
 import java.util.List;
-import lotto.Lotto;
-import lotto.support.LottoNumberGenerator;
+import lotto.model.Lotto;
+import lotto.util.LottoNumberGenerator;
 
 public class LottoFactory {
 

@@ -1,6 +1,7 @@
-package lotto.support;
+package lotto.parser;
 
 import java.util.List;
+import lotto.util.InputValidator;
 
 public class BonusNumberParser {
 

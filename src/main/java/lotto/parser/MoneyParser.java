@@ -1,6 +1,7 @@
-package lotto.support;
+package lotto.parser;
 
 import lotto.model.Money;
+import lotto.util.InputValidator;
 
 public class MoneyParser {
     public static Money parse(String raw) {

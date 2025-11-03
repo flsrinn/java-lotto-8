@@ -1,11 +1,12 @@
 package lotto;
 
 import java.util.List;
+import lotto.model.Lotto;
 import lotto.model.Money;
+import lotto.parser.BonusNumberParser;
+import lotto.parser.MoneyParser;
+import lotto.parser.WinningNumbersParser;
 import lotto.service.LottoFactory;
-import lotto.support.BonusNumberParser;
-import lotto.support.MoneyParser;
-import lotto.support.WinningNumbersParser;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 

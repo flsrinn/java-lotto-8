@@ -1,4 +1,4 @@
-package lotto.support;
+package lotto.util;
 
 import java.util.List;
 
