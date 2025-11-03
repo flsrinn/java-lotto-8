@@ -22,8 +22,12 @@ public class Application {
 
         Money money = null;
         while (money == null) {
-            String purchaseAmount = inputView.readPurchaseAmount();
-            money = MoneyParser.parse(purchaseAmount);
+            try {
+                String purchaseAmount = inputView.readPurchaseAmount();
+                money = MoneyParser.parse(purchaseAmount);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
 
         int count = money.ticketCount();
@@ -35,14 +39,22 @@ public class Application {
 
         List<Integer> winningNumbers = null;
         while (winningNumbers == null) {
-            String rawWinningNumbers = inputView.readWinningNumbers();
-            winningNumbers = WinningNumbersParser.parse(rawWinningNumbers);
+            try {
+                String rawWinningNumbers = inputView.readWinningNumbers();
+                winningNumbers = WinningNumbersParser.parse(rawWinningNumbers);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
 
         Integer bonusNumber = null;
         while (bonusNumber == null) {
-            String rawBonus = inputView.readBonusNumber();
-            bonusNumber = BonusNumberParser.parse(rawBonus, winningNumbers);
+            try {
+                String rawBonus = inputView.readBonusNumber();
+                bonusNumber = BonusNumberParser.parse(rawBonus, winningNumbers);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
 
         HashMap<RankType, Integer> result = new HashMap<>();
