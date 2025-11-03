@@ -13,7 +13,7 @@ public class WinningNumbersParserTest {
 
         Throwable thrown = catchThrowable(() -> WinningNumbersParser.parse(input));
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        assertThat(thrown.getMessage()).contains("구입 금액을 입력해 주세요");
+        assertThat(thrown.getMessage()).contains("당첨 번호를 입력해 주세요");
     }
 
     @Test
@@ -31,7 +31,7 @@ public class WinningNumbersParserTest {
 
         Throwable thrown = catchThrowable(() -> WinningNumbersParser.parse(input));
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        assertThat(thrown.getMessage()).contains("숫자만 입력 가능합니다");
+        assertThat(thrown.getMessage()).contains("정수만 입력 가능합니다");
     }
 
     @Test

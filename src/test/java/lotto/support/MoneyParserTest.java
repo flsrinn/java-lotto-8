@@ -1,9 +1,10 @@
 package lotto.support;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import lotto.model.Money;
 import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.*;
 
 class MoneyParserTest {
 
@@ -29,7 +30,7 @@ class MoneyParserTest {
 
         assertThatThrownBy(() -> MoneyParser.parse(input))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("숫자만 입력 가능합니다");
+                .hasMessageContaining("정수만 입력 가능합니다");
     }
 
     @Test
