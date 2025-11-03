@@ -40,7 +40,7 @@ public class WinningNumbersParser {
         List<Integer> numbers = new ArrayList<>();
 
         for (String token : tokens) {
-            int number = InputValidator.parseToInt(token, "당첨 번호는 숫자만 입력 가능합니다.");
+            int number = InputValidator.parseToInt(token, "당첨 번호는 정수만 입력 가능합니다.");
             numbers.add(number);
         }
 
